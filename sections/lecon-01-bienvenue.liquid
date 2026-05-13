@@ -1,0 +1,104 @@
+{# ============================================== #}
+{# LEÇON 1 : Ma première section Shopify          #}
+{# ============================================== #}
+{# Les lignes entre {# et #} sont des commentaires #}
+{# (le client ne les verra jamais sur le site)    #}
+
+{# --- 1. LE HTML AFFICHÉ SUR LA PAGE --- #}
+<section class="bienvenue" style="background-color: {{ section.settings.couleur_fond }};">
+  <div class="bienvenue__container">
+
+    {# Ici on affiche le titre saisi par le client dans l'éditeur Shopify #}
+    <h1 class="bienvenue__titre">
+      {{ section.settings.titre }}
+    </h1>
+
+    {# Ici on affiche le sous-titre #}
+    <p class="bienvenue__sous-titre">
+      {{ section.settings.sous_titre }}
+    </p>
+
+    {# Condition : on affiche le bouton SEULEMENT si le client a rempli le texte #}
+    {% if section.settings.texte_bouton != blank %}
+      <a href="{{ section.settings.lien_bouton }}" class="bienvenue__bouton">
+        {{ section.settings.texte_bouton }}
+      </a>
+    {% endif %}
+
+  </div>
+</section>
+
+
+{# --- 2. LE CSS (mis directement dans la section) --- #}
+<style>
+  .bienvenue {
+    padding: 80px 20px;
+    text-align: center;
+  }
+  .bienvenue__container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .bienvenue__titre {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+  .bienvenue__sous-titre {
+    font-size: 1.25rem;
+    color: #555;
+    margin-bottom: 2rem;
+  }
+  .bienvenue__bouton {
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: #000;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+  }
+</style>
+
+
+{# --- 3. LE SCHEMA : les réglages dans l'éditeur Shopify --- #}
+{# C'est CE BLOC qui crée les champs que le client peut remplir #}
+{% schema %}
+{
+  "name": "Bienvenue",
+  "settings": [
+    {
+      "type": "text",
+      "id": "titre",
+      "label": "Titre principal",
+      "default": "Bienvenue sur ma boutique"
+    },
+    {
+      "type": "textarea",
+      "id": "sous_titre",
+      "label": "Sous-titre",
+      "default": "Découvre nos produits soigneusement sélectionnés."
+    },
+    {
+      "type": "text",
+      "id": "texte_bouton",
+      "label": "Texte du bouton",
+      "default": "Voir la boutique"
+    },
+    {
+      "type": "url",
+      "id": "lien_bouton",
+      "label": "Lien du bouton"
+    },
+    {
+      "type": "color",
+      "id": "couleur_fond",
+      "label": "Couleur de fond",
+      "default": "#f5f5f5"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bienvenue"
+    }
+  ]
+}
+{% endschema %}
